@@ -12,20 +12,16 @@ const AnecdoteList = () => {
 
   return (
     <div>
-      {anecdotes
-        .toSorted((a, b) => b.votes - a.votes)
-        .map((anecdote) => (
-          <div key={anecdote.id}>
-            <div>{anecdote.content}</div>
-            <div>
-              has {anecdote.votes}
-              <button onClick={() => vote(anecdote.id)}>vote</button>
-              {!anecdote.votes && (
-                <button onClick={() => remove(anecdote.id)}>delete</button>
-              )}
-            </div>
+      {anecdotes.map((anecdote) => (
+        <div key={anecdote.id}>
+          <div>{anecdote.content}</div>
+          <div>
+            has {anecdote.votes}
+            <button onClick={() => vote(anecdote.id)}>vote</button>
+            {!anecdote.votes && <button onClick={() => remove(anecdote.id)}>delete</button>}
           </div>
-        ))}
+        </div>
+      ))}
     </div>
   )
 }
