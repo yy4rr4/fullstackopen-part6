@@ -3,7 +3,7 @@
     {
       "content": "If it hurts, do it more often",
       "id": "47145",
-      "votes": 4
+      "votes": 5
     },
     {
       "content": "Adding manpower to a late software project makes it later!",
@@ -28,12 +28,17 @@
     {
       "content": "Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.",
       "id": "98312",
-      "votes": 0
+      "votes": 1
     },
     {
       "content": "New an!",
       "votes": 0,
       "id": "bbf1e826-1bda-4e31-b18f-51eada1a16f1"
+    },
+    {
+      "content": "this is new",
+      "votes": 0,
+      "id": "71fae4fe-0e7c-444e-a858-069b45a030b2"
     }
   ]
 }

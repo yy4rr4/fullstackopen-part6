@@ -1,8 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { getAnecdotes, createNew, updateAnecdoteRequest } from './requests'
+import { useNotify } from './hooks/useNotify'
 
 export const useAnecdotes = () => {
+  const { notify } = useNotify()
+
   const queryClient = useQueryClient()
 
   const result = useQuery({
@@ -16,6 +19,9 @@ export const useAnecdotes = () => {
     mutationFn: createNew,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['anecdotes'] })
+    },
+    onError: () => {
+      notify(`too short anecdote, must have length 5 or more`)
     },
   })
 

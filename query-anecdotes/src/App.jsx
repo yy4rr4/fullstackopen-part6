@@ -1,12 +1,15 @@
 import AnecdoteForm from './components/AnecdoteForm'
 import Notification from './components/Notification'
 import { useAnecdotes } from './useAnecdotes'
+import { useNotify } from './hooks/useNotify'
 
 const App = () => {
   const { anecdotes, isPending, isError, updateAnecdote } = useAnecdotes()
+  const { notify } = useNotify()
 
   const handleVote = (anecdote) => {
     updateAnecdote(anecdote)
+    notify(`anecdote '${anecdote.content}' voted`)
   }
 
   if (isPending) {
